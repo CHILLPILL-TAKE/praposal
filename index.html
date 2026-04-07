@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our Story 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+
+  background:linear-gradient(270deg,#ff758c,#ff7eb3,#a18cd1);
+  background-size:600% 600%;
+  animation:bg 10s infinite;
+}
+
+@keyframes bg{
+  0%{background-position:0%}
+  50%{background-position:100%}
+  100%{background-position:0%}
+}
+
+.slide{
+  display:none;
+  text-align:center;
+  color:white;
+  padding:50px;
+  border-radius:25px;
+  width:80%;
+  max-width:900px;
+  background:rgba(0,0,0,0.35);
+}
+
+.active{ display:block; }
+
+h1{
+  font-size:55px;
+  animation:glow 1.5s infinite alternate;
+}
+
+p{
+  font-size:24px;
+  line-height:1.8;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px white; }
+  to{ text-shadow:0 0 30px pink; }
+}
+
+button{
+  margin-top:30px;
+  padding:15px 35px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff4e50;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.btn-group{
+  margin-top:30px;
+  position:relative;
+  height:120px;
+}
+
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:22px;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-100vh);}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active">
+  <h1>Do You Remember? 💭</h1>
+  <p>
+    The first time we met…<br><br>
+    That one moment changed everything ✨<br>
+    I didn’t know it then…<br>
+    But it was the beginning 💖
+  </p>
+  <button onclick="next()">Next</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+  <h1>It Grew 💫</h1>
+  <p>
+    Slowly… conversations became special 💖<br><br>
+    Your messages made my day 🌸<br>
+    Your presence made everything better ✨
+  </p>
+  <button onclick="next()">Next</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+  <h1>I Realized ❤️</h1>
+  <p>
+    It wasn’t just friendship anymore…<br><br>
+    It became something deeper 💞<br>
+    Something I never wanted to lose ✨
+  </p>
+  <button onclick="next()">Next</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+  <h1>Truth 😏</h1>
+  <p>
+    I tried to ignore you… ❌<br>
+    Failed.<br><br>
+    Tried to forget you… ❌<br>
+    Failed again.<br><br>
+    So yeah… I’m stuck with you 😌
+  </p>
+  <button onclick="next()">Next</button>
+</div>
+
+<!-- Slide 5 (Proposal) -->
+<div class="slide">
+  <h1>One Question 💖</h1>
+  <p>Will you be mine? 😏</p>
+
+  <div class="btn-group">
+    <button onclick="accepted()">YES 😍</button>
+    <button id="noBtn">NO 😜</button>
+  </div>
+</div>
+
+<!-- Slide 6 (Funny Reaction) -->
+<div class="slide">
+  <h1>😂 I KNEW IT</h1>
+  <p>
+    You thought you had a choice? 😏<br><br>
+    Even if you tried NO…<br>
+    it wouldn’t work 😈
+  </p>
+  <button onclick="next()">Continue</button>
+</div>
+
+<!-- Slide 7 (Final Emotional) -->
+<div class="slide">
+  <h1>💞 Final Message</h1>
+  <p>
+    Jokes apart…<br><br>
+    You really mean a lot to me ❤️<br>
+    You make my life better ✨<br><br>
+    And I’m really lucky to have you 💖
+  </p>
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function next(){
+  slides[index].classList.remove("active");
+  index++;
+  if(index < slides.length){
+    slides[index].classList.add("active");
+  }
+}
+
+function accepted(){
+  next();
+}
+
+/* NO button runs away */
+document.addEventListener("mouseover", function(e){
+  if(e.target.id === "noBtn"){
+    let x = Math.random()*200 - 100;
+    let y = Math.random()*150 - 75;
+    e.target.style.transform = `translate(${x}px, ${y}px)`;
+  }
+});
+
+/* hearts */
+setInterval(()=>{
+  let heart = document.createElement("div");
+  heart.innerHTML = "💖";
+  heart.classList.add("heart");
+  heart.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+},400);
+</script>
+
+</body>
+</html>
