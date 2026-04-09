@@ -192,15 +192,38 @@ document.addEventListener("mouseover", function(e){
 });
 
 /* hearts */
+/* emojis for each slide */
+/* emojis for each slide */
+const effects = [
+  ["💭","✨"],
+  ["🌸","💖"],
+  ["💞","❤️"],
+  ["😏","😂"],
+  ["💖","💍"],
+  ["😂","😈"],
+  ["💖","✨"]
+];
+
+/* balanced floating animation */
 setInterval(()=>{
-  let heart = document.createElement("div");
-  heart.innerHTML = "💖";
-  heart.classList.add("heart");
-  heart.style.left = Math.random()*100 + "vw";
-  document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),5000);
-},400);
+  let el = document.createElement("div");
+
+  let currentSet = effects[index] || ["💖"];
+  let emoji = currentSet[Math.floor(Math.random()*currentSet.length)];
+
+  el.innerHTML = emoji;
+  el.classList.add("heart");
+
+  el.style.left = Math.random()*100 + "vw";
+  el.style.fontSize = (18 + Math.random()*6) + "px";
+
+  document.body.appendChild(el);
+
+  setTimeout(()=>el.remove(),6000);
+},700);
+
 </script>
+<script src="script.js"></script>
 
 </body>
 </html>
